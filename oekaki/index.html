@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>おえかき</title>
+<meta name="claude:search" content="A finger drawing, sticker and animation toy in Japanese for toddlers around three. Fat crayons, rainbow and glitter pens, a paint bucket, 28 stickers of animals, vehicles, food and sky, and nine colouring pictures. One button makes the drawing dance while cars drive, animals hop and rockets fly to a tune. Undo, eraser and saving as a picture. White paper above a yellow crayon box. Also known as kids doodle pad, colouring book, sticker book.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="おえかき"><meta name="theme-color" content="#ffc93c"><meta name="robots" content="noindex">
+<style>@font-face{font-family:"Mochiy Pop One";src:url(font.woff2) format("woff2")}</style>
+<style>
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;color-scheme:light;background:#ffc93c;color:#4a2c12;font:15px/1.2 "Mochiy Pop One","Hiragino Maru Gothic ProN","Meiryo",sans-serif;overflow:hidden;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #1c6dd0;outline-offset:-2px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+header{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:10px;width:100%;max-width:640px;margin:auto}
+header button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;background:#fff;border-radius:18px;min-height:58px;box-shadow:0 4px 0 #d99a00}
+header button:active{transform:translateY(3px);box-shadow:0 1px 0 #d99a00}
+header button:disabled{opacity:.5}
+[hidden]{display:none!important}
+header svg{width:26px;height:26px;flex:none}
+main{position:relative;flex:1;min-height:0;margin:0 10px;background:#fff;border-radius:22px;overflow:hidden;touch-action:none;cursor:crosshair}
+canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);touch-action:none}
+#pic{position:absolute;inset:4%;width:92%;height:92%;pointer-events:none;fill:none;stroke:#4a2c12;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+footer{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:14px 6px 0;width:100%;max-width:900px;margin:auto;overflow:hidden}
+footer button{height:66px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;padding-top:16px}
+footer button[aria-pressed=true]{padding-top:0}
+footer svg{width:46px;height:78px;flex:none}
+footer svg>path:first-of-type,footer svg>rect{stroke:#4a2c12;stroke-width:2.5}
+@media(min-width:680px){footer{grid-template-columns:repeat(16,minmax(0,1fr))}}
+.menu{position:absolute;inset:0;z-index:2;background:#ffc93c;padding:16px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;align-content:safe center;touch-action:pan-y}
+.menu button{background:#fff;border-radius:20px;box-shadow:0 4px 0 #d99a00;aspect-ratio:1;max-height:170px;width:100%;padding:8px}
+.menu svg{width:100%;height:100%;fill:none;stroke:#4a2c12;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+#seals{grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:10px}#seals button{padding:4px}
+#play{background:#ff6f9f;color:#4a2c12;box-shadow:0 4px 0 #c43e6d}
+main.go>#c,main.go>#pic{visibility:hidden}
+#a{pointer-events:none}
+#say{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:#4a2c12;color:#fff;border-radius:99px;padding:12px 20px;white-space:nowrap;pointer-events:none;z-index:3}
+</style></head><body>
+<h1>おえかき</h1>
+<header>
+<button id="next"><svg viewBox="0 0 26 26" fill="none" stroke="#4a2c12" stroke-width="2.5" stroke-linejoin="round"><rect x="2" y="4" width="22" height="18" rx="4" fill="#bfe8ff"/><path d="M3 20L10 12L15 17L18 14L23 20" fill="#7ccf70"/></svg>ぬりえ</button>
+<button id="undo" disabled><svg viewBox="0 0 26 26" fill="none" stroke="#1c6dd0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 10L9 16M4 10H15Q23 10 23 16T15 22H9"/></svg>もどす</button>
+<button id="clear"><svg viewBox="0 0 26 26" stroke="#4a2c12" stroke-width="2.5" stroke-linejoin="round"><path d="M5 2H16L22 8V24H5Z" fill="#fff"/><path d="M16 2V8H22" fill="#ffc93c"/></svg>まっさら</button>
+<button id="play" aria-pressed="false"><svg viewBox="0 0 26 26"><path id="pi" d="M6 3L23 13L6 23Z" fill="#fff" stroke="#4a2c12" stroke-width="2.5" stroke-linejoin="round"/></svg><span id="pt">うごく</span></button>
+<button id="save" hidden><svg viewBox="0 0 26 26" fill="none" stroke="#35a853" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3V15M7 10L13 16L19 10M4 17V23H22V17"/></svg>ほぞん</button>
+</header>
+<main id="paper"><canvas id="c" aria-label="おえかきの かみ"></canvas><svg id="pic" viewBox="0 0 300 300" aria-hidden="true"></svg><canvas id="a" aria-hidden="true"></canvas><div id="say" role="status" hidden></div><div id="menu" class="menu" hidden></div><div id="seals" class="menu" hidden></div></main>
+<footer id="box" aria-label="クレヨン"></footer>
+<script>
+{
+const $=i=>document.getElementById(i),P=$('paper'),c=$('c'),g=c.getContext('2d'),KEY='oekaki-v1';
+const PICS=['',
+ '<path d="M35 150Q115 45 215 150Q115 255 35 150ZM205 150L272 92Q252 150 272 208Z"/><path d="M105 97Q135 150 105 203M145 150Q165 135 180 150Q165 165 145 150"/><circle cx="78" cy="138" r="9"/><path d="M50 166Q62 174 72 168"/><circle cx="38" cy="85" r="10"/><circle cx="60" cy="52" r="14"/>',
+ '<path d="M62 128L56 40L112 76Q150 66 188 76L244 40L238 128Q262 250 150 256Q38 250 62 128Z"/><circle cx="110" cy="150" r="11"/><circle cx="190" cy="150" r="11"/><path d="M138 178H162L150 192ZM150 192Q134 216 116 202M150 192Q166 216 184 202M78 178L28 168M78 194L30 204M222 178L272 168M222 194L270 204M150 74V104M126 78L130 100M174 78L170 100"/>',
+ '<path d="M53 208H24V160Q26 144 52 140L84 90Q90 80 106 80H190Q204 80 212 92L240 140Q276 144 276 168V208H249M187 208H115"/><path d="M80 138L104 98H142V138ZM158 138V98H190L216 138ZM150 80V208M164 160H182"/><circle cx="84" cy="208" r="31"/><circle cx="84" cy="208" r="12"/><circle cx="218" cy="208" r="31"/><circle cx="218" cy="208" r="12"/>',
+ '<path d="M150 194V282M150 240Q90 240 78 196Q140 190 150 240ZM150 254Q210 252 224 210Q164 204 150 254Z"/>'+[0,60,120,180,240,300].map(a=>`<path d="M138 84C112 60 118 18 150 18C182 18 188 60 162 84" transform="rotate(${a} 150 106)"/>`).join('')+'<circle cx="150" cy="106" r="25"/>',
+ '<path d="M40 80V190M110 80V190M30 80V64H120V80ZM56 98H94V134H56ZM110 110H236Q250 110 250 130V190M196 110L190 66H232L226 110M136 110Q136 84 156 84Q176 84 176 110M30 190H262V208H30ZM262 190L288 226H242L236 208"/><circle cx="70" cy="230" r="22"/><circle cx="130" cy="230" r="22"/><circle cx="190" cy="230" r="22"/><circle cx="214" cy="42" r="12"/><circle cx="244" cy="26" r="16"/>',
+ '<path d="M70 62Q44 58 38 78Q36 94 62 96Q84 98 88 120Q92 150 78 176Q74 196 84 210V250H114V222H176V250H206V214Q224 200 232 186Q254 196 284 176Q256 174 240 146Q214 108 164 112Q132 114 122 98Q116 60 70 62Z"/><path d="M42 87Q50 90 58 86"/><circle cx="66" cy="76" r="4"/><circle cx="150" cy="146" r="14"/><circle cx="192" cy="152" r="11"/><circle cx="166" cy="186" r="10"/><circle cx="238" cy="60" r="24"/>',
+ '<ellipse cx="150" cy="186" rx="84" ry="72"/><path d="M106 126Q78 40 104 26Q134 22 138 115M162 115Q166 22 196 26Q222 40 194 126M142 194H158L150 204ZM150 204V214Q138 228 126 218M150 214Q162 228 174 218"/><circle cx="116" cy="172" r="9"/><circle cx="184" cy="172" r="9"/><circle cx="96" cy="206" r="12"/><circle cx="204" cy="206" r="12"/>',
+ '<path d="M30 140L150 40L270 140ZM56 140V260H244V140M126 260V200Q150 172 174 200V260M76 160H112V196H76ZM188 160H224V196H188ZM206 86V50H232V108"/><circle cx="162" cy="226" r="4"/><circle cx="150" cy="104" r="16"/>',
+ '<ellipse cx="150" cy="150" rx="11" ry="58"/><path d="M140 130Q60 30 36 90Q28 150 139 152M160 130Q240 30 264 90Q272 150 161 152M139 160Q60 164 70 220Q100 262 142 186M161 160Q240 164 230 220Q200 262 158 186M147 93Q138 62 114 56M153 93Q162 62 186 56"/><circle cx="84" cy="104" r="14"/><circle cx="216" cy="104" r="14"/><circle cx="102" cy="200" r="11"/><circle cx="198" cy="200" r="11"/>'];
+const NAMES=['しろい かみ','さかな','ねこ','くるま','おはな','きかんしゃ','きょうりゅう','うさぎ','おうち','ちょうちょ'];
+const K='#4a2c12',eye=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="${K}"/>`,ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,pa=(d,f='none')=>`<path d="${d}" fill="${f}"/>`,wh=(...x)=>x.map(v=>ci(v,24,10,K)+ci(v,24,4,'#fff')).join(''),smile=pa('M-7 14Q0 21 7 14');
+const petals=[0,72,144,216,288];
+// Stickers: name, how it moves when the picture plays, drawing in a -50..50 box.
+const ART={
+star:['ほし','spin',pa('M0 -42L12 -14L42 -11L20 9L27 39L0 23L-27 39L-20 9L-42 -11L-12 -14Z','#ffe14a')+eye(-8,2)+eye(8,2)],
+heart:['ハート','pulse',pa('M0 38C-76 -10 -32 -58 0 -22C32 -58 76 -10 0 38Z','#ff5c86')],
+flower:['おはな','sway',petals.map(a=>`<circle cy="-24" r="17" fill="#b07cf0" transform="rotate(${a})"/>`).join('')+ci(0,0,14,'#ffe14a')],
+sun:['おひさま','spin',[...Array(8)].map((_,i)=>`<path d="M-7 -27L0 -45L7 -27Z" fill="#ff8a1f" transform="rotate(${i*45})"/>`).join('')+ci(0,0,26,'#ffd91f')+eye(-9,-3)+eye(9,-3)+pa('M-8 7Q0 15 8 7')],
+moon:['おつきさま','sway',pa('M14 -42A42 42 0 1 0 38 22A34 34 0 0 1 14 -42Z','#ffe98a')+eye(-20,2)],
+rainbow:['にじ','pulse',[['#ea3b3b',42],['#ffd91f',32],['#35a853',22],['#2f7de1',12]].map(([f,r])=>pa(`M${-r} 24A${r} ${r} 0 0 1 ${r} 24Z`,f)).join('')+ci(-34,26,12,'#fff')+ci(34,26,12,'#fff')],
+cat:['ねこ','hop',pa('M-34 -4L-32 -42L-8 -28H8L32 -42L34 -4Z','#ff9a3c')+`<ellipse cy="6" rx="38" ry="31" fill="#ff9a3c"/>`+eye(-14,2)+eye(14,2)+smile+pa('M-24 12L-44 9M-24 18L-43 22M24 12L44 9M24 18L43 22')],
+dog:['いぬ','hop',`<ellipse cy="2" rx="32" ry="34" fill="#f3d3a4"/>`+pa('M-22 -26Q-50 -26 -44 14Q-30 20 -26 -8ZM22 -26Q50 -26 44 14Q30 20 26 -8Z','#9a6334')+eye(-12,-2)+eye(12,-2)+`<ellipse cy="10" rx="7" ry="5" fill="${K}"/>`+pa('M0 15V20M-9 20Q0 30 9 20')],
+rabbit:['うさぎ','hop',`<ellipse cx="-14" cy="-26" rx="9" ry="21" fill="#fff"/><ellipse cx="14" cy="-26" rx="9" ry="21" fill="#fff"/><ellipse cy="14" rx="33" ry="29" fill="#fff"/>`+eye(-12,9)+eye(12,9)+pa('M-4 16H4L0 21Z','#ff7eb6')+pa('M-7 26Q0 32 7 26')],
+panda:['パンダ','hop',ci(-26,-26,12,K)+ci(26,-26,12,K)+`<ellipse cy="4" rx="39" ry="35" fill="#fff"/><ellipse cx="-15" cy="0" rx="9" ry="11" fill="${K}"/><ellipse cx="15" cy="0" rx="9" ry="11" fill="${K}"/>`+`<g stroke="none">${ci(-14,-2,3,'#fff')+ci(14,-2,3,'#fff')}</g>`+pa('M-4 13H4L0 17Z',K)+pa('M-8 23Q0 30 8 23')],
+chick:['ひよこ','hop',ci(0,2,36,'#ffe14a')+eye(-12,-6)+eye(12,-6)+pa('M-8 4L0 -1L8 4L0 11Z','#ff8a1f')+pa('M-4 -34Q-6 -46 2 -46M-36 4Q-46 12 -36 18M36 4Q46 12 36 18M-12 38V45M12 38V45')],
+frog:['かえる','hop',ci(-19,-22,14,'#7ccf5a')+ci(19,-22,14,'#7ccf5a')+`<ellipse cy="8" rx="42" ry="30" fill="#7ccf5a"/>`+eye(-19,-23)+eye(19,-23)+pa('M-22 10Q0 32 22 10')+`<g stroke="none">${ci(-29,8,5,'#ff9db8')+ci(29,8,5,'#ff9db8')}</g>`],
+car:['くるま','drive',pa('M-44 22V2L-26 -2L-16 -24H14L28 -2Q44 0 44 12V22Z','#ea3b3b')+pa('M-17 -3L-10 -17H-2V-3ZM5 -3V-17H11L20 -3Z','#bfe8ff')+wh(-23,24)],
+bus:['バス','drive',pa('M-46 22V-26Q-46 -32 -40 -32H38Q46 -32 46 -22V22Z','#ffc21f')+pa('M-38 -22H-20V-4H-38ZM-13 -22H5V-4H-13ZM12 -22H39V-4H12Z','#bfe8ff')+wh(-24,24)],
+fire:['しょうぼうしゃ','drive',pa('M-46 22V-8H12V-24H34L46 -2V22Z','#ea3b3b')+pa('M19 -3V-17H31L39 -3Z','#bfe8ff')+pa('M-46 -16H8M-46 -26H8M-38 -26V-16M-24 -26V-16M-10 -26V-16')+pa('M18 -24V-32H28V-24Z','#2f7de1')+wh(-24,26)],
+train:['しんかんせん','drive',pa('M-48 20V-18H8Q32 -18 48 12Q48 20 40 20Z','#fff')+pa('M-48 20V8H46Q48 20 40 20Z','#2f7de1')+pa('M-40 -9H-29V1H-40ZM-23 -9H-12V1H-23ZM-6 -9H5V1H-6ZM14 -9Q25 -7 31 1H14Z','#bfe8ff')+pa('M-48 27H48')],
+rocket:['ロケット','rocket',pa('M-12 26L0 46L12 26Z','#ff8a1f')+pa('M-17 8L-34 28L-14 24ZM17 8L34 28L14 24Z','#2f7de1')+pa('M0 -46Q22 -24 16 26H-16Q-22 -24 0 -46Z','#fff')+pa('M0 -46Q12 -34 16 -18H-16Q-12 -34 0 -46Z','#ea3b3b')+ci(0,0,8,'#bfe8ff')],
+plane:['ひこうき','fly',pa('M-34 -4L-46 -26H-34L-18 -8Z','#2f7de1')+pa('M-42 -6Q-10 -14 26 -12Q46 -8 46 2Q44 12 20 12H-22Q-42 8 -42 -6Z','#fff')+pa('M8 2L-14 32H-2L24 2Z','#2f7de1')+pa('M28 -8Q37 -7 39 -1H27Z','#bfe8ff')],
+ship:['ふね','sail',pa('M-2 6V-42L-30 6Z','#ffe14a')+pa('M5 6V-34L30 6Z','#ff7eb6')+pa('M-44 12H44L30 36H-30Z','#2f7de1')],
+fish:['さかな','swim',pa('M18 2L44 -20Q38 2 44 24Z','#ff8a1f')+pa('M-44 2Q-12 -36 24 2Q-12 40 -44 2Z','#ffb03a')+eye(-24,-3)+pa('M-12 -14Q-4 2 -12 18')],
+butterfly:['ちょうちょ','flutter',pa('M0 -4Q-26 -46 -42 -26Q-46 0 0 2ZM0 -4Q26 -46 42 -26Q46 0 0 2Z','#ff7eb6')+pa('M0 2Q-36 4 -28 28Q-14 40 0 10ZM0 2Q36 4 28 28Q14 40 0 10Z','#b07cf0')+`<ellipse cy="4" rx="5" ry="22" fill="${K}"/>`+pa('M-2 -18Q-6 -32 -14 -34M2 -18Q6 -32 14 -34')],
+ladybug:['てんとうむし','crawl',ci(0,-24,14,K)+`<ellipse cy="8" rx="35" ry="33" fill="#ea3b3b"/>`+pa('M0 -25V41')+ci(-16,-2,6,K)+ci(16,-2,6,K)+ci(-15,20,6,K)+ci(15,20,6,K)],
+apple:['りんご','sway',pa('M0 -18Q-34 -34 -38 4Q-34 44 0 36Q34 44 38 4Q34 -34 0 -18Z','#ea3b3b')+pa('M0 -18Q0 -34 6 -42')+pa('M6 -28Q18 -46 32 -34Q22 -22 6 -28Z','#35a853')],
+berry:['いちご','sway',pa('M-34 -14Q0 -34 34 -14Q34 18 0 44Q-34 18 -34 -14Z','#ff4f6d')+pa('M0 -42L8 -28L28 -26L10 -12L0 -4L-10 -12L-28 -26L-8 -28Z','#35a853')+pa('M-18 4V8M0 10V14M18 4V8M-9 22V26M9 22V26')],
+banana:['バナナ','sway',pa('M28 -42L36 -38Q46 30 -20 40Q-42 40 -42 28Q14 26 24 -36Z','#ffe14a')],
+ice:['アイス','sway',pa('M-20 2L0 46L20 2Z','#e0a052')+ci(0,-18,25,'#ffb3cf')+pa('M-26 -4Q-18 8 -9 0Q0 10 9 0Q18 8 26 -4','#ffb3cf')+ci(0,-42,6,'#ea3b3b')],
+balloon:['ふうせん','float',pa('M0 22Q-8 34 2 48')+pa('M0 22L-6 28H6Z','#2f7de1')+`<ellipse cy="-12" rx="28" ry="34" fill="#4fa3f7"/>`+pa('M-14 -22Q-12 -32 -4 -35')],
+ball:['ボール','bounce',ci(0,0,38,'#fff')+pa('M0 -38A38 38 0 0 0 0 38Q-28 0 0 -38Z','#ea3b3b')+pa('M0 -38A38 38 0 0 1 0 38Q28 0 0 -38Z','#2f7de1')]};
+const G=k=>`<g stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ART[k][2]}</g>`,IMG={};
+const T=[['あか','#ea3b3b'],['オレンジ','#ff8a1f'],['きいろ','#ffd91f'],['みどり','#35a853'],['みずいろ','#6fd0f5'],['あお','#2f7de1'],['むらさき','#9a5be0'],['ピンク','#ff7eb6'],
+ ['ちゃいろ','#7a4a2a'],['くろ','#2b2b2b'],['にじいろ','rainbow'],['きらきら','glitter'],['シール','seal'],['けしゴム','erase']];
+const NOTE=[262,294,330,349,392,440,494,523,587,659,698,784,880,988];
+let tool=0,pic=0,fill=false,size=1,maskImg=null,sayT=0,st=[],seal='star',on=false,t0=0,base=null,beat=0,beatAt=0,sparks=[],hue=0,side=0,q=1,undo=[],ac=null,timer=0;
+const live=new Map();
+const beep=(f,t=.18)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{});const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(.14,n);v.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(v).connect(ac.destination);o.start();o.stop(n+t)}catch{}};
+const icon=([,k],i)=>{
+  if(k==='seal')return `<svg id="sl" viewBox="-52 -52 104 176">${G(seal)}</svg>`;
+  if(k==='erase')return '<svg viewBox="0 0 46 78"><rect x="5" y="3" width="36" height="80" rx="9" fill="#fff"/><path d="M5 30H41V83H5Z" fill="#2f7de1"/><path d="M5 42H41V52H5Z" fill="#fff"/></svg>';
+  const f=k==='rainbow'?'url(#rb)':k==='glitter'?'#ffcf3f':k;
+  return `<svg viewBox="0 0 46 78">${k==='rainbow'?'<defs><linearGradient id="rb" x2="1" y2="0">'+['#ea3b3b','#ff8a1f','#ffd91f','#35a853','#2f7de1','#a050e0'].map((x,j)=>`<stop offset="${j/5}" stop-color="${x}"/>`).join('')+'</linearGradient></defs>':''}<path d="M9 28L17 5Q23 0 29 5L37 28V80H9Z" fill="${f}"/><path d="M29 5L37 28V80H29Z" fill="#0002"/><path d="M9 38H37V46H9ZM9 52H37V55H9Z" fill="#fff9"/>${k==='glitter'?'<path d="M23 8L26 17L34 20L26 23L23 32L20 23L12 20L20 17Z" fill="#fff"/><circle cx="16" cy="60" r="3" fill="#ff5c86"/><circle cx="29" cy="66" r="3" fill="#2f7de1"/>':''}</svg>`};
+$('box').innerHTML=`<button id="bucket" aria-label="ぬりつぶし" aria-pressed="false"><svg id="bk" viewBox="0 0 46 78"><path d="M4 20H42L37 80H9Z" fill="#fff"/><path id="bkc" d="M4 20H42L41 34Q36 42 31 35Q27 48 21 36Q13 42 5 32Z" fill="#ea3b3b" stroke="#4a2c12" stroke-width="2.5"/><path d="M6 19Q23 -6 40 19" fill="none" stroke="#4a2c12" stroke-width="3"/></svg></button><button id="wide" aria-label="せんの ふとさ"><svg viewBox="0 0 46 78"><circle id="dot" cx="23" cy="26" r="12" fill="#4a2c12"/><circle cx="23" cy="26" r="21" fill="none" stroke="#fff" stroke-width="3"/></svg></button>`+T.map((t,i)=>`<button id="t${i}" aria-label="${t[0]}" aria-pressed="${i===0}">${icon(t,i)}</button>`).join('');
+const short=()=>Math.max(80,Math.min(P.clientWidth,P.clientHeight)),U=short(),big=Math.max(1,Math.min(1.5,U/420));let V=1;
+const setFill=on=>{fill=on;$('bucket').setAttribute('aria-pressed',on)};
+const pick=i=>{tool=i;if(i>11)setFill(false);else $('bkc').setAttribute('fill',i===10?'url(#rb)':i===11?'#ffcf3f':T[i][1]);T.forEach((_,j)=>$('t'+j).setAttribute('aria-pressed',j===i))};
+$('bucket').addEventListener('click',()=>{stop();if(!fill&&tool>11)pick(0);setFill(!fill);beep(440)});
+const WIDE=[10,20,38].map(v=>v*big);$('wide').addEventListener('click',()=>{size=(size+1)%3;$('dot').setAttribute('r',[6,12,18][size]);beep([523,392,262][size])});
+T.forEach((_,i)=>$('t'+i).addEventListener('click',()=>{stop();$('menu').hidden=true;$('seals').hidden=T[i][1]!=='seal'||!$('seals').hidden;pick(i);beep(NOTE[i])}));
+const setPic=i=>{pic=i;$('pic').innerHTML=PICS[i];maskImg=null;if(!i)return;
+  const m=new Image();m.onload=()=>{if(pic===i)maskImg=m};
+  m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 300 300" fill="none" stroke="#4a2c12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+PICS[i]+'</svg>')};
+// One fixed square sheet, centred and scaled with the paper's short side, as the outline is:
+// turning the tablet keeps paint, outline and stickers together. V is screen size over sheet size.
+{const l=Math.max(screen.width,screen.height),s=Math.min(screen.width,screen.height),r=Math.max(P.clientWidth,P.clientHeight)/U;
+side=Math.round(U*Math.max(2.1,Math.min(3.7,Math.max(r,(l-20)/Math.max(120,s-240)))))}
+q=Math.min(devicePixelRatio||1,2,2400/side);c.width=c.height=Math.round(side*q);g.lineCap=g.lineJoin='round';
+const wipe=()=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(q,0,0,q,0,0)};wipe();
+const save=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(live.size)return save();try{const s=document.createElement('canvas');s.width=s.height=Math.min(1024,c.width);s.getContext('2d').drawImage(c,0,0,s.width,s.width);localStorage.setItem(KEY,JSON.stringify({pic,side,U,st:st.map(({k,x,y,r,z})=>({k,x,y,r,z})),img:s.toDataURL()}))}catch{}},700)};
+const keep=()=>{const s=undo.length>=5?undo.shift().s:document.createElement('canvas');s.width=s.height=c.width;s.getContext('2d').drawImage(c,0,0);undo.push({s,pic,st:st.slice()});$('undo').disabled=false};
+$('undo').addEventListener('click',()=>{stop();const u=undo.pop();if(!u)return;live.clear();wipe();g.drawImage(u.s,0,0,side,side);if(u.pic!==pic)setPic(u.pic);st=u.st;show();$('undo').disabled=!undo.length;beep(330);save()});
+$('clear').addEventListener('click',()=>{stop();keep();live.clear();wipe();st=[];show();beep(523);save()});
+const say=t=>{clearTimeout(sayT);$('say').textContent=t;$('say').hidden=false;sayT=setTimeout(()=>$('say').hidden=true,2200)};
+$('menu').innerHTML=PICS.map((p,i)=>`<button id="p${i}" aria-label="${NAMES[i]}"><svg viewBox="0 0 300 300">${p}</svg></button>`).join('');
+$('next').addEventListener('click',()=>{stop();live.clear();$('seals').hidden=true;$('menu').hidden=!$('menu').hidden;beep(659)});
+PICS.forEach((_,i)=>$('p'+i).addEventListener('click',()=>{$('menu').hidden=true;beep(784);if(i===pic)return;keep();wipe();st=[];show();setPic(i);save()}));
+for(const b of ['undo','clear','play'])$(b).addEventListener('click',()=>$('menu').hidden=$('seals').hidden=true);
+// The visible sheet in canvas pixels, and the outline drawn at its on-screen place.
+const view=()=>{const w=Math.round(P.clientWidth/V*q),t=Math.round(P.clientHeight/V*q);return{x:(c.width-w)>>1,y:(c.height-t)>>1,w,h:t}};
+const outline=(x,v)=>{if(!maskImg)return;const z=Math.min(v.w,v.h)*.92;x.drawImage(maskImg,(v.w-z)/2,(v.h-z)/2,z,z)};
+const layer=v=>{const s=document.createElement('canvas');s.width=v.w;s.height=v.h;return s};
+const rgb=k=>{const x=document.createElement('canvas').getContext('2d');x.fillStyle=k;x.fillRect(0,0,1,1);return x.getImageData(0,0,1,1).data};
+function pour(p,k){
+  if(pic&&!maskImg)return;const v=view(),w=v.w,n=w*v.h,im=g.getImageData(v.x,v.y,w,v.h),d=im.data;
+  const ms=layer(v),mx=ms.getContext('2d');outline(mx,v);const m=mx.getImageData(0,0,w,v.h).data;
+  let sx=Math.round(p.x*q)-v.x,sy=Math.round(p.y*q)-v.y;if(sx<0||sy<0||sx>=w||sy>=v.h)return;
+  let s=sy*w+sx;
+  if(m[s*4+3]>90){let hit=-1;for(let r=2;r<14*q&&hit<0;r++)for(let a=0;a<16;a++){const x=sx+Math.round(Math.cos(a/16*6.283)*r),y=sy+Math.round(Math.sin(a/16*6.283)*r);if(x>=0&&y>=0&&x<w&&y<v.h&&m[(y*w+x)*4+3]<=90){hit=y*w+x;break}}if(hit<0)return;s=hit}
+  const A=d[s*4+3],R=d[s*4]*A/255,G=d[s*4+1]*A/255,B=d[s*4+2]*A/255;
+  const same=i=>{const j=i*4,a=d[j+3];return m[j+3]<=90&&Math.abs(a-A)+Math.abs(d[j]*a/255-R)+Math.abs(d[j+1]*a/255-G)+Math.abs(d[j+2]*a/255-B)<130};
+  const on=new Uint8Array(n),st=new Int32Array(n);let c0=1;st[0]=s;on[s]=1;
+  for(let h=0;h<c0;h++){const i=st[h],x=i%w;
+    if(x>0&&!on[i-1]&&same(i-1)){on[i-1]=1;st[c0++]=i-1}if(x<w-1&&!on[i+1]&&same(i+1)){on[i+1]=1;st[c0++]=i+1}
+    if(i>=w&&!on[i-w]&&same(i-w)){on[i-w]=1;st[c0++]=i-w}if(i<n-w&&!on[i+w]&&same(i+w)){on[i+w]=1;st[c0++]=i+w}}
+  // Grow a little, so no pale rim is left beside a line.
+  for(let g0=Math.ceil(q),from=0,to=c0;g0--;){for(let h=from;h<to;h++){const i=st[h],x=i%w;for(const [j,ok] of [[i-1,x>0],[i+1,x<w-1],[i-w,i>=w],[i+w,i<n-w]])if(ok&&!on[j]){on[j]=1;st[c0++]=j}}from=to;to=c0}
+  const [r,gg,b]=rgb(k);for(let h=0;h<c0;h++){const j=st[h]*4;d[j]=r;d[j+1]=gg;d[j+2]=b;d[j+3]=255}
+  g.putImageData(im,v.x,v.y)}
+const sheet=()=>{const v=view(),s=layer(v),x=s.getContext('2d');x.drawImage(c,v.x,v.y,v.w,v.h,0,0,v.w,v.h);outline(x,v);return s};
+const compose=()=>{const v=view(),s=layer(v),x=s.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,v.w,v.h);x.drawImage(c,v.x,v.y,v.w,v.h,0,0,v.w,v.h);outline(x,v);mid(x);for(const o of st)put(x,o);return s};
+$('seals').innerHTML=Object.keys(ART).map(k=>`<button id="s-${k}" aria-label="${ART[k][0]}"><svg viewBox="-50 -50 100 100">${G(k)}</svg></button>`).join('');
+Object.keys(ART).forEach((k,i)=>$('s-'+k).addEventListener('click',()=>{seal=k;$('sl').innerHTML=G(k);$('seals').hidden=true;beep(NOTE[i%14])}));
+// Play: the paint sways like jelly, each sticker moves in its own way, then all return to their places.
+const wrap=(v,l)=>((v+l/2)%l+l)%l-l/2,sin=Math.sin,abs=Math.abs;
+function move(o,i,t,w,h){const f=i*1.7,m=100*o.z,W=w+m,H=h+m,s=t*calm;let{x,y}=o,r=0,sx=1,sy=1;
+  switch(ART[o.k][1]){
+    case'spin':r=s*1.6+sin(t*2)*.1;sx=sy=1+sin(t*4+f)*.1;break;
+    case'pulse':sx=sy=1+sin(t*6+f)*.2*calm;break;
+    case'sway':r=sin(t*4+f)*.35*calm;break;
+    case'hop':{const u=abs(sin(t*4+f));y-=u*46*calm;sy=.86+u*.18;sx=1.12-u*.14;break}
+    case'bounce':{const u=abs(sin(t*3.2+f));y-=u*120*calm;r=s*2;break}
+    case'drive':x=wrap(x+s*(95+i%3*30),W);y+=sin(t*16+f)*1.6;break;
+    case'fly':x=wrap(x+s*120,W);y+=sin(t*2+f)*26;r=Math.cos(t*2+f)*.14;break;
+    case'sail':x=wrap(x+s*40,W);r=sin(t*2.4+f)*.16;y+=sin(t*2.4)*5;break;
+    case'swim':x=wrap(x-s*62,W);y+=sin(t*3+f)*13;r=sin(t*7+f)*.1;break;
+    case'rocket':y=wrap(y-s*190,H);x+=sin(t*18)*1.5;break;
+    case'float':y=wrap(y-s*48,H);x+=sin(t*1.6+f)*20;r=sin(t*1.6+f)*.12;break;
+    case'crawl':y=wrap(y-s*34,H);r=sin(t*9+f)*.12;break;
+    case'flutter':x+=sin(t*1.3+f)*62*calm;y+=sin(t*2.1+f)*38*calm;sx=.55+abs(sin(t*9))*.45;break}
+  if(o.j!=null){const u=(t-o.j)/.7;if(u<1){y-=sin(u*Math.PI)*95;r+=u*6.283}else o.j=null}
+  return{x,y,r,sx,sy}}
+const TUNE=[0,0,4,4,5,5,4,-1,3,3,2,2,1,1,0,-1,4,4,3,3,2,2,1,-1,4,4,3,3,2,2,1,-1];
+function frame(ms){if(!on)return;const t=(ms-t0)/1000,w=A.width/q,hh=A.height/q;
+  ax.setTransform(1,0,0,1,0,0);ax.fillStyle='#fff';ax.fillRect(0,0,A.width,A.height);
+  const n=Math.ceil(5*q),e=9*q;for(let y=0;y<base.height;y+=n){const k=Math.min(n,base.height-y);ax.drawImage(base,0,y,base.width,k,sin(y/base.height*8+t*5)*7*q*calm-e,y,base.width+e*2,k+.6)}
+  mid(ax);st.forEach((o,i)=>{const m=move(o,i,t,w,hh);o.cx=m.x;o.cy=m.y;put(ax,o,m)});
+  sparks=sparks.filter(s=>t-s.t<.9);for(const s of sparks){const u=t-s.t;ax.globalAlpha=1-u/.9;put(ax,{k:'star',x:s.x+s.vx*u,y:s.y+s.vy*u+160*u*u,r:u*5,z:.28})}ax.globalAlpha=1;
+  if(t>=beatAt){const v=TUNE[beat++%32];if(v>=0)beep([523,587,659,698,784,880][v],.34);beatAt=t+.38}
+  requestAnimationFrame(frame)}
+function stop(){if(!on)return;on=false;sparks=[];st.forEach(o=>o.j=null);P.classList.remove('go');$('play').setAttribute('aria-pressed',false);$('pt').textContent='うごく';$('pi').setAttribute('d','M6 3L23 13L6 23Z');show()}
+function go(){if(pic&&!maskImg)return;live.clear();base=sheet();on=true;t0=performance.now();beat=0;beatAt=0;P.classList.add('go');$('play').setAttribute('aria-pressed',true);$('pt').textContent='とまる';$('pi').setAttribute('d','M5 5H21V21H5Z');if(!st.length)say('シールを はると はしるよ');requestAnimationFrame(frame)}
+function poke(p){const x=p.x-side/2,y=p.y-side/2,t=(performance.now()-t0)/1000,o=[...st].reverse().find(o=>Math.hypot(o.cx-x,o.cy-y)<44*o.z+14);if(o){o.j=t;beep(988,.25)}else beep(784,.2);
+  for(let i=0;i<7;i++)sparks.push({x,y,t,vx:sin(i*.9)*110,vy:-Math.cos(i*.9)*110-40});sparks=sparks.slice(-60)}
+$('play').addEventListener('click',()=>on?stop():go());
+document.addEventListener('visibilitychange',()=>document.hidden&&stop());
+let dl=null;{const f=new File([''],'a.png',{type:'image/png'});if(navigator.canShare?.({files:[f]})){dl={save:o=>navigator.share({files:[new File([o.data],o.filename,{type:'image/png'})]})};$('save').hidden=false}}
+$('save').addEventListener('click',()=>{stop();$('menu').hidden=$('seals').hidden=true;if(!dl||(pic&&!maskImg))return;$('save').disabled=true;const t=new Date(),z=x=>String(x).padStart(2,'0');
+  compose().toBlob(async b=>{try{await dl.save({filename:`oekaki-${t.getFullYear()}${z(t.getMonth()+1)}${z(t.getDate())}-${z(t.getHours())}${z(t.getMinutes())}.png`,data:b});say('ほぞん したよ')}catch{say('ほぞん しなかったよ')}$('save').disabled=false},'image/png')});
+const pos=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)/V,y:(e.clientY-r.top)/V}};
+// Stickers stay separate from the paint, placed from the middle of the sheet, so that they can move.
+const A=$('a'),ax=A.getContext('2d'),R0=48,calm=matchMedia('(prefers-reduced-motion: reduce)').matches?.4:1;
+const put=(x,o,m)=>{const im=IMG[o.k];if(!im?.naturalWidth)return;x.save();x.translate(m?m.x:o.x,m?m.y:o.y);x.rotate(o.r+(m?.r||0));x.scale(o.z*(m?.sx??1),o.z*(m?.sy??1));x.drawImage(im,-R0,-R0,R0*2,R0*2);x.restore()};
+const mid=x=>x.setTransform(q,0,0,q,x.canvas.width/2,x.canvas.height/2);
+function show(){if(on)return;ax.setTransform(1,0,0,1,0,0);ax.clearRect(0,0,A.width,A.height);mid(ax);for(const o of st)put(ax,o)}
+const fit=()=>{V=short()/U;c.style.width=c.style.height=side*V+'px';const v=view();A.width=v.w;A.height=v.h;A.style.width=P.clientWidth+'px';A.style.height=P.clientHeight+'px';if(on)base=sheet();show()};
+for(const k in ART){const m=new Image();IMG[k]=m;m.onload=show;m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="288" height="288" viewBox="-50 -50 100 100">'+G(k)+'</svg>')}
+const stamp=p=>{if(st.length>=80)st=st.slice(1);st=[...st,{k:seal,x:p.x-side/2,y:p.y-side/2,r:(Math.random()-.5)*.24,z:[.65,.95,1.5][size]*big}];show()};
+const rub=p=>{const n=st.filter(o=>Math.hypot(o.x+side/2-p.x,o.y+side/2-p.y)>WIDE[size]*1.15+24*o.z);if(n.length<st.length){st=n;show()}};
+const glit=(a,b)=>{const n=2+Math.hypot(b.x-a.x,b.y-a.y)/4,w=WIDE[size]*.8;for(let i=0;i<n;i++){const u=Math.random(),v=Math.random()*6.283,d=Math.sqrt(Math.random())*w,s=1.5+Math.random()*3.2;
+  g.fillStyle=['#ffcf3f','#ffb000','#ff5c86','#6fd0f5','#b07cf0','#ffe98a'][Math.random()*6|0];g.beginPath();const x=a.x+(b.x-a.x)*u+Math.cos(v)*d,y=a.y+(b.y-a.y)*u+Math.sin(v)*d;for(let j=0;j<8;j++)g.lineTo(x+Math.cos(j*.785)*s*(j%2?.8:2),y+Math.sin(j*.785)*s*(j%2?.8:2));g.fill()}};
+const seg=(k,a,m,b)=>{if(k==='glitter')return glit(a,b);if(k==='erase')rub(b);g.globalCompositeOperation=k==='erase'?'destination-out':'source-over';g.lineWidth=k==='erase'?WIDE[size]*2.3:WIDE[size];
+  g.strokeStyle=k==='rainbow'?`hsl(${hue=(hue+Math.hypot(b.x-a.x,b.y-a.y)*.9+.5)%360} 90% 58%)`:k==='erase'?'#000':k;
+  g.beginPath();g.moveTo(a.x,a.y);g.quadraticCurveTo(m.x,m.y,b.x,b.y);g.stroke();g.globalCompositeOperation='source-over'};
+P.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.menu'))return;e.preventDefault();if(on)return poke(pos(e));try{P.setPointerCapture(e.pointerId)}catch{}
+  if(!live.size)keep();const p=pos(e),k=T[tool][1],s={k,p,m:p};
+  if(fill){pour(p,k==='rainbow'?`hsl(${Math.random()*360|0} 90% 62%)`:k==='glitter'?'#ffcf3f':k);beep(NOTE[tool],.35);save();return}
+  live.set(e.pointerId,s);
+  if(PATHS.has(k)){stamp(p);beep(NOTE[Math.random()*12|0])}else seg(k,p,p,{x:p.x+.1,y:p.y})});
+const PATHS=new Set(['seal']);
+P.addEventListener('pointermove',e=>{const s=live.get(e.pointerId);if(!s)return;
+  const ev=e.getCoalescedEvents?.()||[];for(const v of ev.length?ev:[e]){const p=pos(v);
+    if(PATHS.has(s.k)){if(Math.hypot(p.x-s.p.x,p.y-s.p.y)>[70,100,150][size]*big){stamp(p);s.p=p}}
+    else{const m={x:(s.p.x+p.x)/2,y:(s.p.y+p.y)/2};seg(s.k,s.m,s.p,m);s.m=m;s.p=p}}});
+const end=e=>{const s=live.get(e.pointerId);if(!s)return;if(!PATHS.has(s.k))seg(s.k,s.m,s.p,s.p);live.delete(e.pointerId);save()};
+P.addEventListener('pointerup',end);P.addEventListener('pointercancel',end);
+for(const n of ['touchstart','touchmove'])P.addEventListener(n,e=>{if(!e.target.closest('.menu'))e.preventDefault()},{passive:false});
+addEventListener('contextmenu',e=>e.preventDefault());
+const ro=new ResizeObserver(fit);ro.observe(P);fit();
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.img){setPic(PICS[d.pic]===undefined?0:d.pic);const m=U/(d.U||U);st=(d.st||[]).filter(o=>ART[o.k]).map(o=>({...o,x:o.x*m,y:o.y*m,z:o.z*m}));show();const im=new Image();im.onload=()=>{if(!undo.length)g.drawImage(im,(side-d.side*m)/2,(side-d.side*m)/2,d.side*m,d.side*m)};im.src=d.img}}catch{}
+}
+</script><script>
+if('serviceWorker' in navigator){const had=navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(had)return;const e=document.createElement('div');e.id='ready';e.textContent='Wi-Fi なしで あそべるよ';e.style='position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#12303a;color:#fff;border-radius:99px;padding:16px 24px;z-index:9;white-space:nowrap;pointer-events:none';document.body.append(e);setTimeout(()=>e.remove(),4000)}).catch(()=>{})}
+</script></body></html>
